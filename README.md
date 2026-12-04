@@ -30,6 +30,14 @@ Repositories created inside `crispvane-labs` automatically inherit the organizat
 - **Contributing, IP Provenance & Minor-Contributor Safeguards:** Governed by `crispvane-labs/.github/CONTRIBUTING.md`.
 - **Vulnerability Reporting:** Report security issues privately via GitHub Private Vulnerability Reporting (`crispvane-labs/.github/SECURITY.md`).
 
+### Code Owners & Shared Repository Rulesets
+
+[.github/CODEOWNERS](.github/CODEOWNERS) assigns default pull-request review ownership across all repository files (including CI workflows, hooks, scripts, and licences) to `@crispvane-labs/maintainers`. To activate mandatory review on shared or family repositories:
+
+- Create the `maintainers` team inside the `crispvane-labs` Organization and place Organization Owners in that team.
+- Grant `@crispvane-labs/maintainers` **Write** or **Admin** access on the repository so GitHub resolves `CODEOWNERS` without syntax warnings.
+- Configure a `main` Branch Ruleset enabling **Require a pull request before merging** and **Require review from Code Owners**, while placing student or external collaborator accounts in a separate scoped team (such as `sandbox-builders`).
+
 ## Statutory Consumer Guarantees Notice
 
 Nothing in this template or its accompanying open-source licences purports to exclude, restrict, or modify any non-excludable consumer guarantee, right, or remedy conferred by the Australian Consumer Law (Schedule 2 to the *Competition and Consumer Act 2010* (Cth)) or other mandatory applicable law.
