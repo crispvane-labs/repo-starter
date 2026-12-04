@@ -64,15 +64,15 @@ if [ -n "$ADDED_LINES" ]; then
   # 3b. Block non-noreply email addresses
   BAD_EMAILS="$(printf '%s\n' "$ADDED_LINES" \
     | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
-    | grep -viE '@(users\.noreply\.github\.com|example\.com)$' || true)"
+    | grep -viE '(@(users\.noreply\.github\.com|example\.com)|^noreply@github\.com)$' || true)"
 
   if [ -n "$BAD_EMAILS" ]; then
     fail "Staged changes contain a non-noreply email address."
   fi
 fi
 
-# 3c. Block common secrets and credentials (excluding this hook file's own regex definitions)
-SECRET_SCAN_LINES="$(git diff --cached --diff-filter=ACM -U0 -- . ':!.githooks/pre-commit' | grep -E '^\+[^+]' || true)"
+# 3c. Block common secrets and credentials (excluding hook/CI regex definitions)
+SECRET_SCAN_LINES="$(git diff --cached --diff-filter=ACM -U0 -- . ':!.githooks/pre-commit' ':!.github/workflows/zero-pii-audit.yml' | grep -E '^\+[^+]' || true)"
 
 if [ -n "$SECRET_SCAN_LINES" ]; then
   if printf '%s\n' "$SECRET_SCAN_LINES" | grep -qE '(BEGIN [A-Z0-9 ]*PRIVATE KEY|ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|gho_[A-Za-z0-9]{10,}|ghs_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]+|FIREBASE_TOKEN|client_secret)'; then
