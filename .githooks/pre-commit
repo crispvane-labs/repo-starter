@@ -64,7 +64,7 @@ if [ -n "$ADDED_LINES" ]; then
   # 3b. Block non-noreply email addresses
   BAD_EMAILS="$(printf '%s\n' "$ADDED_LINES" \
     | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
-    | grep -viE '(@(users\.noreply\.github\.com|example\.com)|^noreply@github\.com)$' || true)"
+    | grep -viE '(@(users\.noreply\.github\.com|([A-Za-z0-9.-]+\.)?example\.(com|org|net)|[A-Za-z0-9.-]+\.example)|^noreply@github\.com)$' || true)"
 
   if [ -n "$BAD_EMAILS" ]; then
     fail "Staged changes contain a non-noreply email address."
