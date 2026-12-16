@@ -41,3 +41,7 @@ Repositories created inside `crispvane-labs` automatically inherit the organizat
 ## Statutory Consumer Guarantees Notice
 
 Nothing in this template or its accompanying open-source licences purports to exclude, restrict, or modify any non-excludable consumer guarantee, right, or remedy conferred by the Australian Consumer Law (Schedule 2 to the *Competition and Consumer Act 2010* (Cth)) or other mandatory applicable law.
+
+## Official Website & Legal Documentation
+
+- **Official Website:** [https://www.crispvanelabs.com/](https://www.crispvanelabs.com/)
